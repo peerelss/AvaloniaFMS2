@@ -29,7 +29,16 @@
         </StackPanel>
 
 
-     <DataGrid></DataGrid>
+        <DataGrid Name="dataGrid"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding Users}"
+                  IsReadOnly="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="姓名" Binding="{Binding Name}" />
+                <DataGridTextColumn Header="年龄" Binding="{Binding Age}" />
+                <DataGridCheckBoxColumn Header="已激活" Binding="{Binding IsActive}" />
+            </DataGrid.Columns>
+        </DataGrid>
     </DockPanel>
 
 </Window>
